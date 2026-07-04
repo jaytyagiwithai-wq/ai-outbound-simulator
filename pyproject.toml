@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ai-outbound-simulator"
+version = "0.1.0"
+description = "A simulation lab for governed AI outbound workflows."
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "Jay Tyagi" }]
+license = { text = "MIT" }
+keywords = ["ai-agents", "llm-evals", "outbound", "automation", "simulation"]
+dependencies = []
+
+[project.scripts]
+outbound-sim = "outbound_simulator.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

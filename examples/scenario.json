@@ -1,0 +1,12 @@
+{
+  "name": "founder_led_b2b_outreach",
+  "goal": "book qualified discovery calls without over-following up",
+  "policy": {
+    "max_touches": 4,
+    "max_daily_bounce_rate": 0.03,
+    "min_fit_score_to_send": 0.45,
+    "human_route_confidence": 0.72,
+    "rewrite_after_opens": 3
+  },
+  "success_metric": "qualified_meetings_per_1000_sends"
+}
