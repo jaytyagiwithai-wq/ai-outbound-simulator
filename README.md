@@ -1,12 +1,12 @@
 # AI Outbound Simulator
 
-A portfolio-grade lab for testing AI-assisted outbound workflows before they touch real customers.
+A small simulation project for testing outbound workflow rules before they touch real customers.
 
-The project models lead behavior, sender-health guardrails, reply intent classification, adaptive follow-up policy, and human handoff decisions. It is intentionally domain-general: the same primitives apply to sales, recruiting, partnerships, customer research, and founder-led outreach.
+The project models lead behavior, sender-health checks, reply intent classification, follow-up rules, and human handoff decisions. It is not tied to any one company or CRM. The same pieces can be used for sales, recruiting, partnerships, customer research, or founder-led outreach.
 
 ## Why this exists
 
-AI outreach systems are easy to demo and hard to trust. A serious system needs more than generated copy:
+AI outreach systems are easy to demo and hard to trust. The hard parts usually sit around the generated copy:
 
 - state transitions that prevent runaway follow-ups
 - reply interpretation with confidence and escalation
@@ -14,17 +14,17 @@ AI outreach systems are easy to demo and hard to trust. A serious system needs m
 - measurable outcomes per policy version
 - repeatable simulations for prompt and workflow experiments
 
-This repo is a small, testable version of that thinking.
+This repo is a simple place to test those rules without needing a live mailbox or a real campaign.
 
 ## What is included
 
 - Deterministic lead simulation with personas and behavior events
 - Policy engine for `send`, `rewrite`, `pause`, `suppress`, and `route_to_human`
-- Reply intent classifier baseline with an eval harness
+- Reply intent classifier baseline with a small eval harness
 - Campaign-level sender safety thresholds
 - CLI for running simulations and exporting JSON
-- Architecture and roadmap docs
-- Unit tests suitable for CI
+- Architecture notes and a roadmap
+- Unit tests and a GitHub Actions workflow
 
 ## Quick start
 
@@ -49,14 +49,9 @@ python -m unittest
 }
 ```
 
-## Repo signals
+## Notes
 
-This is designed to show:
-
-- AI product judgment: the system optimizes for qualified outcomes, not message volume.
-- LLM engineering maturity: classification and generation sit behind evals and guardrails.
-- Automation engineering: policies are deterministic, observable, and schedulable.
-- Full-stack readiness: the core domain layer can power an API, worker, or dashboard.
+The current implementation is deliberately boring in a few places. The classifier is rule-based, the leads are synthetic, and the simulator is deterministic. That makes the behavior easy to test before swapping in model calls, CRM data, or a UI.
 
 ## Roadmap
 

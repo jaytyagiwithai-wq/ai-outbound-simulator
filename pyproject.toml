@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "ai-outbound-simulator"
 version = "0.1.0"
-description = "A simulation lab for governed AI outbound workflows."
+description = "A small simulator for testing outbound workflow policies."
 readme = "README.md"
 requires-python = ">=3.11"
 authors = [{ name = "Jay Tyagi" }]

@@ -17,6 +17,6 @@
 ## Portfolio polish
 
 - Add architecture diagrams.
-- Add screenshots or terminal GIFs.
+- Add screenshots or short terminal recordings.
 - Add a public demo dataset.
-- Add GitHub Actions status badges after pushing to GitHub.
+- Add status badges once the GitHub Actions workflow has run.

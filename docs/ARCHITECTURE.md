@@ -1,6 +1,6 @@
 # Architecture
 
-The simulator is split into small domain layers that mirror a production AI automation system.
+The simulator is split into a few plain domain layers. Each one maps to something a production workflow would need, but the project keeps the first version small enough to reason about.
 
 ## Core objects
 
@@ -18,7 +18,7 @@ The simulator is split into small domain layers that mirror a production AI auto
 5. Decide whether to continue, rewrite, suppress, pause, or route to a human.
 6. Record metrics for evals and policy comparison.
 
-## Production mapping
+## How this could grow
 
 - API: receives campaign goals, leads, and policy configuration.
 - Queue: schedules touches and retries.
@@ -26,4 +26,4 @@ The simulator is split into small domain layers that mirror a production AI auto
 - Review UI: shows high-risk drafts and human handoffs.
 - Audit log: stores policy version, reason codes, and final outcomes.
 
-The important design principle is that generated text is never the system of record. The policy decision and audit trail are.
+The main design choice is to keep generated text separate from the decision layer. A draft can change, but the system should still know why it sent, paused, rewrote, or routed a lead to a person.
